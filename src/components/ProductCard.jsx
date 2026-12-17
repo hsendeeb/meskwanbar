@@ -64,8 +64,9 @@ export default function ProductCard({ product }) {
           </div>
         )}
         <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-baseline gap-2">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="text-sm font-extrabold text-teal-800">{formatPrice(price)}</span>
+            {variant?.label && <span className="text-[11px] font-semibold text-stone-700">· {variant.label}</span>}
             {compareAtPrice > price && <del className="text-[11px] text-stone">{formatPrice(compareAtPrice)}</del>}
           </div>
           <button

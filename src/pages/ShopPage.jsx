@@ -1,6 +1,6 @@
 import { ArrowLeft, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import ProductGrid from '../components/ProductGrid';
 import { SHOP_FILTERS, SORT_OPTIONS } from '../lib/constants';
 import { productCountLabel } from '../lib/format';
@@ -76,16 +76,8 @@ export default function ShopPage() {
 
   return (
     <>
-      <section className="border-b border-line bg-sage-50">
-        <div className="container py-12 sm:py-16">
-          <nav className="mb-5 flex items-center gap-2 text-xs text-stone-700" aria-label="مسار التنقل"><Link to="/" className="hover:text-teal-700">الرئيسية</Link><ArrowLeft size={13} /><span className="text-teal-800">المتجر</span></nav>
-          <p className="text-xs font-bold tracking-[0.15em] text-terracotta-700">المجموعة</p>
-          <h1 className="mt-3 max-w-4xl text-5xl font-bold leading-tight sm:text-6xl">{heading}</h1>
-          <p className="mt-4 max-w-xl text-sm leading-8 text-stone-700">اختر على مهل، وقارن التفاصيل والمكونات لتجد ما يناسبك.</p>
-        </div>
-      </section>
-
       <section className="container py-10 sm:py-14">
+        <h1 className="sr-only">{heading}</h1>
         {!isLiveBackend && (
           <div className="mb-8 rounded-2xl border border-sage-200 bg-sage-50 px-5 py-4 text-xs leading-7 text-teal-800" role="status">
             المتجر مرتبط بواجهة بيانات Supabase ولا يحتوي على منتجات تجريبية. أضف إعدادات مشروعك وبياناتك ليظهر الكتالوج هنا.

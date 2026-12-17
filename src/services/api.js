@@ -1,4 +1,3 @@
-import { PROMO_CODES } from '../lib/constants';
 import { isLiveBackend, supabase } from './supabase';
 
 /**
@@ -207,14 +206,6 @@ export async function subscribeNewsletter(email) {
     throw new ApiError('تعذّر إتمام الاشتراك، يرجى المحاولة لاحقاً.', error.code);
   }
   return { id: createId(), email: cleanEmail, createdAt: new Date().toISOString() };
-}
-
-export async function validatePromoCode(code) {
-  const cleanCode = normalize(code).toUpperCase();
-  if (!cleanCode) throw new ApiError('يرجى إدخال كود الخصم.', 'EMPTY_PROMO');
-  const promo = PROMO_CODES[cleanCode];
-  if (!promo) throw new ApiError('كود الخصم غير صالح أو منتهي الصلاحية.', 'INVALID_PROMO');
-  return { ...promo };
 }
 
 export async function createOrder(payload) {

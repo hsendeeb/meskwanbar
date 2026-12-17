@@ -2,7 +2,6 @@ import { ArrowLeft } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CategoryScroller from '../components/CategoryScroller';
-import Newsletter from '../components/Newsletter';
 import ProductGrid from '../components/ProductGrid';
 import ProductRow from '../components/ProductRow';
 import { getCategories, getProducts, isLiveBackend } from '../services/api';
@@ -79,8 +78,6 @@ export default function HomePage() {
           </div>
         </section>
       ))}
-
-      <Newsletter />
     </>
   );
 }
