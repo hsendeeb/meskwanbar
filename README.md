@@ -43,6 +43,12 @@ See [`docs/DATA_MODEL.md`](./docs/DATA_MODEL.md) for accepted product and varian
 - The included payment options are cash on delivery and bank transfer; no card processor is connected.
 - Product image URLs may point to Supabase Storage or another trusted HTTPS host. Empty URLs render a neutral brand placeholder.
 
+## Deployment
+
+The production site is available at [meskwanbar.vercel.app](https://meskwanbar.vercel.app).
+
+Vercel is connected to the GitHub repository. Every push to `main` automatically installs dependencies with `npm ci`, builds the assets with `npm run build`, and publishes the `dist` directory to production. Other branches and pull requests create preview deployments. No separate GitHub Actions workflow is required.
+
 ## Commands
 
 ```bash
