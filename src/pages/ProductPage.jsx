@@ -140,7 +140,7 @@ export default function ProductPage() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <QuantityPicker value={quantity} max={Math.max(1, stock)} onChange={setQuantity} />
-              <button type="button" onClick={addToCart} disabled={stock <= 0} className="btn-primary h-[54px] flex-1"><ShoppingBag size={19} />{stock > 0 ? 'أضف إلى السلة' : 'نفدت الكمية مؤقتاً'}</button>
+              <button type="button" onClick={addToCart} disabled={stock <= 0} className="btn-primary h-[54px] w-full shrink-0 sm:flex-1"><ShoppingBag size={19} />{stock > 0 ? 'أضف إلى السلة' : 'نفدت الكمية مؤقتاً'}</button>
             </div>
             {stock > 0 && stock <= 5 && <p className="mt-3 text-xs font-semibold text-terracotta-700">بقي {formatNumber(stock)} فقط — اطلبه قبل نفاد الكمية.</p>}
 
