@@ -1,18 +1,18 @@
 import { CURRENCY } from './constants';
 
-const numberFormatter = new Intl.NumberFormat('ar-SA');
-const decimalFormatter = new Intl.NumberFormat('ar-SA', {
+const numberFormatter = new Intl.NumberFormat('en-US');
+const decimalFormatter = new Intl.NumberFormat('en-US', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
 
-/** 185 → "١٨٥" */
+/** 185 → "185" */
 export const formatNumber = (value) => numberFormatter.format(Number(value) || 0);
 
-/** 185 → "١٨٥ $" */
+/** 185 → "185 $" */
 export const formatPrice = (value) => `${formatNumber(Math.round(Number(value) || 0))} ${CURRENCY}`;
 
-/** 4.8 → "٤٫٨" */
+/** 4.8 → "4.8" */
 export const formatRating = (value) => decimalFormatter.format(Number(value) || 0);
 
 /** Arabic-aware count phrasing: 1 منتج، 2 منتجان، 5 منتجات، 16 منتجاً */

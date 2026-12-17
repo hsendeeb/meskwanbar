@@ -19,7 +19,7 @@ export default function ProductPage() {
   const [selectedVariant, setSelectedVariant] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState('');
-  const { addItem, openCart } = useCart();
+  const { addItem } = useCart();
   const { toast } = useToast();
   const { isWishlisted, toggleWishlist } = useWishlist();
 
@@ -94,7 +94,6 @@ export default function ProductPage() {
   const addToCart = () => {
     addItem(product, selectedVariant, quantity);
     toast({ title: 'أُضيف إلى سلتك', description: `${product.nameAr}${selectedVariant?.label ? ` — ${selectedVariant.label}` : ''}`, duration: 2400 });
-    openCart();
   };
 
   return (

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_COST } from '../lib/constants';
+import { STANDARD_SHIPPING_COST } from '../lib/constants';
 
 const CartContext = createContext(null);
 
@@ -121,21 +121,13 @@ export function CartProvider({ children }) {
       0
     );
     const savings = Math.max(0, compareTotal - subtotal);
-    const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_COST;
-    const freeShippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-    const freeShippingProgress =
-      subtotal >= FREE_SHIPPING_THRESHOLD
-        ? 100
-        : Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+    const shipping = items.length > 0 ? STANDARD_SHIPPING_COST : 0;
     return {
       count,
       subtotal,
       savings,
       shipping,
       total: subtotal + shipping,
-      freeShippingRemaining,
-      freeShippingProgress,
-      qualifiesForFreeShipping: subtotal > 0 && subtotal >= FREE_SHIPPING_THRESHOLD,
     };
   }, [items]);
 

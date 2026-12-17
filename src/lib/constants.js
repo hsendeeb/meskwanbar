@@ -3,26 +3,22 @@
  * Prices are in US dollars ($).
  */
 export const CURRENCY = '$';
-export const FREE_SHIPPING_THRESHOLD = 250;
 export const STANDARD_SHIPPING_COST = 25;
 export const EXPRESS_SHIPPING_COST = 45;
-export const EXPRESS_FREE_THRESHOLD = 500;
 export const TAX_NOTE = 'الأسعار شاملة ضريبة القيمة المضافة';
 
 export const SHIPPING_METHODS = [
   {
     id: 'standard',
     title: 'شحن قياسي',
-    description: 'التوصيل خلال ٢–٤ أيام عمل',
+    description: 'التوصيل خلال 2–4 أيام عمل',
     cost: STANDARD_SHIPPING_COST,
-    freeFrom: FREE_SHIPPING_THRESHOLD,
   },
   {
     id: 'express',
     title: 'شحن سريع',
-    description: 'التوصيل خلال ١–٢ يوم عمل',
+    description: 'التوصيل خلال 1–2 يوم عمل',
     cost: EXPRESS_SHIPPING_COST,
-    freeFrom: EXPRESS_FREE_THRESHOLD,
   },
 ];
 
@@ -55,8 +51,8 @@ export const LEBANESE_CITIES = [
 
 /** Demo promo codes — move to a `promo_codes` table when going live. */
 export const PROMO_CODES = {
-  MESK10: { code: 'MESK10', percent: 10, label: 'خصم ١٠٪ على إجمالي الطلب' },
-  WELCOME15: { code: 'WELCOME15', percent: 15, label: 'خصم ١٥٪ لأول طلب' },
+  MESK10: { code: 'MESK10', percent: 10, label: 'خصم 10٪ على إجمالي الطلب' },
+  WELCOME15: { code: 'WELCOME15', percent: 15, label: 'خصم 15٪ لأول طلب' },
 };
 
 export const SORT_OPTIONS = [

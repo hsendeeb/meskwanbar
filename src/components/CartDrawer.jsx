@@ -17,9 +17,6 @@ export default function CartDrawer() {
     subtotal,
     shipping,
     total,
-    freeShippingRemaining,
-    freeShippingProgress,
-    qualifiesForFreeShipping,
   } = useCart();
   const closeRef = useRef(null);
 
@@ -74,14 +71,6 @@ export default function CartDrawer() {
 
         {items.length > 0 ? (
           <>
-            <div className="border-b border-line bg-cream px-5 py-4 sm:px-6">
-              <p className="text-xs font-semibold leading-6 text-teal-800">
-                {qualifiesForFreeShipping ? 'رائع! حصلت على الشحن القياسي المجاني.' : `أضف ${formatPrice(freeShippingRemaining)} لتحصل على شحن قياسي مجاني.`}
-              </p>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sage-100" aria-hidden="true">
-                <div className="h-full origin-right rounded-full bg-sage-600 transition-transform duration-500" style={{ transform: `scaleX(${freeShippingProgress / 100})` }} />
-              </div>
-            </div>
             <div className="flex-1 overflow-y-auto px-5 py-2 sm:px-6">
               {items.map((item) => (
                 <article key={item.key} className="flex gap-4 border-b border-line py-5 last:border-0">
@@ -107,7 +96,7 @@ export default function CartDrawer() {
             <footer className="shrink-0 border-t border-line bg-cream px-5 pb-6 pt-5 sm:px-6">
               <dl className="space-y-2 text-xs">
                 <div className="flex justify-between gap-4"><dt className="text-stone-700">المجموع الفرعي</dt><dd className="font-bold">{formatPrice(subtotal)}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-stone-700">الشحن القياسي</dt><dd className="font-bold">{shipping === 0 ? 'مجاني' : formatPrice(shipping)}</dd></div>
+                <div className="flex justify-between gap-4"><dt className="text-stone-700">الشحن القياسي</dt><dd className="font-bold">{formatPrice(shipping)}</dd></div>
                 <div className="flex items-baseline justify-between gap-4 border-t border-line pt-3 text-base"><dt className="font-bold">الإجمالي</dt><dd className="font-extrabold text-teal-800">{formatPrice(total)}</dd></div>
               </dl>
               <Link to="/checkout" onClick={closeCart} className="btn-primary btn-lg mt-5 w-full">إتمام الطلب <ArrowLeft size={18} /></Link>

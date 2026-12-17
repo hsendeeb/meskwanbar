@@ -7,7 +7,7 @@ import { formatNumber, formatPrice, formatRating, getDiscountPercent } from '../
 import ProductVisual from './ProductVisual';
 
 export default function ProductCard({ product }) {
-  const { addItem, openCart } = useCart();
+  const { addItem } = useCart();
   const { toast } = useToast();
   const { isWishlisted, toggleWishlist } = useWishlist();
   const variant = product.variants?.[0] || null;
@@ -21,7 +21,6 @@ export default function ProductCard({ product }) {
   const addToCart = () => {
     addItem(product, variant, 1);
     toast({ title: 'أُضيف إلى سلتك', description: product.nameAr, duration: 2400 });
-    openCart();
   };
 
   return (
