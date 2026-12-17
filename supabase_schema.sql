@@ -129,6 +129,15 @@ alter table public.orders enable row level security;
 alter table public.newsletter_subscribers enable row level security;
 alter table public.cart_items enable row level security;
 
+-- Table privileges work together with the RLS policies below. Without these
+-- grants, PostgREST rejects requests before the policies can be evaluated.
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.products to anon, authenticated;
+grant insert on public.orders to anon;
+grant select, insert on public.orders to authenticated;
+grant insert on public.newsletter_subscribers to anon, authenticated;
+grant select, insert, update, delete on public.cart_items to authenticated;
+
 -- Public visitors can browse active catalog rows only.
 drop policy if exists "Public active categories are readable" on public.categories;
 create policy "Public active categories are readable" on public.categories
