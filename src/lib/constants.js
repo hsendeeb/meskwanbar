@@ -6,6 +6,9 @@ export const CURRENCY = '$';
 export const STANDARD_SHIPPING_COST = 25;
 export const TAX_NOTE = 'الأسعار شاملة ضريبة القيمة المضافة';
 
+/** Store WhatsApp number in international format (digits only, no plus or leading zero). */
+export const WHATSAPP_NUMBER = '9613059524';
+
 export const SHIPPING_METHODS = [
   {
     id: 'standard',

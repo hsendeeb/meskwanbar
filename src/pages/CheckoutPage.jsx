@@ -1,10 +1,12 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, LoaderCircle, LockKeyhole, MapPin, PackageCheck, ShoppingBag, Truck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, LoaderCircle, LockKeyhole, MapPin, ShoppingBag, Truck } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ProductVisual from '../components/ProductVisual';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCart } from '../context/CartContext';
 import { LEBANESE_CITIES, PAYMENT_METHODS, SHIPPING_METHODS } from '../lib/constants';
 import { formatNumber, formatPrice } from '../lib/format';
+import { buildOrderWhatsAppUrl } from '../lib/whatsapp';
 import { createOrder, isLiveBackend } from '../services/api';
 
 const initialForm = {
@@ -72,7 +74,7 @@ export default function CheckoutPage() {
       });
       setOrder(result);
       clearCart();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.location.assign(buildOrderWhatsAppUrl(result));
     } catch (error) {
       setSubmitError(error.message);
     } finally {
@@ -159,7 +161,7 @@ export default function CheckoutPage() {
             <dl className="space-y-3 text-xs"><div className="flex justify-between"><dt className="text-stone-700">المجموع الفرعي</dt><dd className="font-bold">{formatPrice(subtotal)}</dd></div><div className="flex justify-between"><dt className="text-stone-700">الشحن</dt><dd className="font-bold">{formatPrice(shipping)}</dd></div><div className="flex items-baseline justify-between border-t border-line pt-4"><dt className="text-sm font-extrabold">الإجمالي</dt><dd className="text-xl font-extrabold text-teal-800">{formatPrice(total)}</dd></div></dl>
             <p className="mt-2 text-left text-[10px] text-stone-700">شامل ضريبة القيمة المضافة</p>
             {submitError && <div className="mt-5 rounded-xl bg-terracotta-50 px-4 py-3 text-xs font-semibold leading-6 text-terracotta-800" role="alert">{submitError}</div>}
-            <button type="submit" className="btn-primary btn-lg mt-6 w-full" disabled={submitting || !isLiveBackend}>{submitting ? <LoaderCircle size={19} className="animate-spin" /> : <PackageCheck size={19} />}{submitting ? 'جارٍ إرسال الطلب...' : 'تأكيد الطلب'}</button>
+            <button type="submit" className="btn-primary btn-lg mt-6 w-full" disabled={submitting || !isLiveBackend}>{submitting ? <LoaderCircle size={19} className="animate-spin" /> : <WhatsAppIcon size={19} />}{submitting ? 'جارٍ تجهيز الطلب...' : 'إتمام الطلب عبر WhatsApp'}</button>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[10px] leading-5 text-stone-700"><LockKeyhole size={12} /> الدفع عند الاستلام · بإتمام الطلب أنت توافق على بيانات التوصيل.</p>
           </div>
         </aside>

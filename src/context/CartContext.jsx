@@ -99,7 +99,15 @@ export function CartProvider({ children }) {
     setItems((prev) => prev.filter((item) => item.key !== key));
   }, []);
 
-  const clearCart = useCallback(() => setItems([]), []);
+  const clearCart = useCallback(() => {
+    setItems([]);
+    // Persist immediately so the cart is empty even if the page navigates away right after.
+    try {
+      window.localStorage.setItem(STORAGE_KEY, '[]');
+    } catch {
+      /* storage may be unavailable (private mode) */
+    }
+  }, []);
 
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
