@@ -1,8 +1,8 @@
 /**
  * Store-wide constants shared across the storefront.
- * Prices are in Saudi Riyals (ر.س).
+ * Prices are in US dollars ($).
  */
-export const CURRENCY = 'ر.س';
+export const CURRENCY = '$';
 export const FREE_SHIPPING_THRESHOLD = 250;
 export const STANDARD_SHIPPING_COST = 25;
 export const EXPRESS_SHIPPING_COST = 45;
@@ -39,17 +39,17 @@ export const PAYMENT_METHODS = [
   },
 ];
 
-export const SAUDI_CITIES = [
-  'الرياض',
-  'جدة',
-  'مكة المكرمة',
-  'المدينة المنورة',
-  'الدمام',
-  'الخبر',
-  'الطائف',
-  'أبها',
-  'تبوك',
-  'بريدة',
+export const LEBANESE_CITIES = [
+  'جباع',
+  'النبطية',
+  'صيدا',
+  'صور',
+  'بيروت',
+  'طرابلس',
+  'جبيل',
+  'جونية',
+  'زحلة',
+  'بعلبك',
   'مدينة أخرى',
 ];
 

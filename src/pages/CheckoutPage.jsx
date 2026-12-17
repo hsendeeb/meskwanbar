@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import ProductVisual from '../components/ProductVisual';
 import { useCart } from '../context/CartContext';
-import { PAYMENT_METHODS, SAUDI_CITIES, SHIPPING_METHODS } from '../lib/constants';
+import { LEBANESE_CITIES, PAYMENT_METHODS, SHIPPING_METHODS } from '../lib/constants';
 import { formatNumber, formatPrice } from '../lib/format';
 import { createOrder, isLiveBackend, validatePromoCode } from '../services/api';
 
@@ -69,8 +69,8 @@ export default function CheckoutPage() {
     const next = {};
     if (form.customerName.trim().length < 3) next.customerName = 'يرجى إدخال الاسم الكامل.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.customerEmail.trim())) next.customerEmail = 'يرجى إدخال بريد إلكتروني صحيح.';
-    const phone = form.customerPhone.replace(/[\s()-]/g, '');
-    if (!/^(?:\+966|966|0)?5\d{8}$/.test(phone)) next.customerPhone = 'أدخل رقم جوال سعودي صحيح، مثل 05xxxxxxxx.';
+    const phone = form.customerPhone.replace(/[\s()-]/g, '').replace(/^(?:\+961|961)/, '').replace(/^0/, '');
+    if (!/^[1-9]\d{6,7}$/.test(phone)) next.customerPhone = 'أدخل رقم هاتف لبناني صحيح، مثل 03 059 524.';
     if (!form.city) next.city = 'يرجى اختيار المدينة.';
     if (form.address.trim().length < 10) next.address = 'أدخل الحي والشارع ورقم المبنى بتفصيل كافٍ.';
     setErrors(next);
@@ -173,8 +173,8 @@ export default function CheckoutPage() {
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="sm:col-span-2"><label htmlFor="customerName" className="field-label">الاسم الكامل *</label><input id="customerName" name="customerName" value={form.customerName} onChange={updateField} className={`field ${errors.customerName ? 'field-error' : ''}`} autoComplete="name" placeholder="الاسم كما تفضّل ظهوره في الطلب" aria-invalid={Boolean(errors.customerName)} /><FieldError message={errors.customerName} /></div>
               <div><label htmlFor="customerEmail" className="field-label">البريد الإلكتروني *</label><input id="customerEmail" name="customerEmail" type="email" dir="ltr" value={form.customerEmail} onChange={updateField} className={`field text-left ${errors.customerEmail ? 'field-error' : ''}`} autoComplete="email" placeholder="name@example.com" aria-invalid={Boolean(errors.customerEmail)} /><FieldError message={errors.customerEmail} /></div>
-              <div><label htmlFor="customerPhone" className="field-label">رقم الجوال *</label><input id="customerPhone" name="customerPhone" type="tel" dir="ltr" value={form.customerPhone} onChange={updateField} className={`field text-left ${errors.customerPhone ? 'field-error' : ''}`} autoComplete="tel" inputMode="tel" placeholder="05xxxxxxxx" aria-invalid={Boolean(errors.customerPhone)} /><FieldError message={errors.customerPhone} /></div>
-              <div><label htmlFor="city" className="field-label">المدينة *</label><select id="city" name="city" value={form.city} onChange={updateField} className={`field ${errors.city ? 'field-error' : ''}`} autoComplete="address-level2" aria-invalid={Boolean(errors.city)}><option value="">اختر المدينة</option>{SAUDI_CITIES.map((city) => <option key={city} value={city}>{city}</option>)}</select><FieldError message={errors.city} /></div>
+              <div><label htmlFor="customerPhone" className="field-label">رقم الجوال *</label><input id="customerPhone" name="customerPhone" type="tel" dir="ltr" value={form.customerPhone} onChange={updateField} className={`field text-left ${errors.customerPhone ? 'field-error' : ''}`} autoComplete="tel" inputMode="tel" placeholder="03 059 524" aria-invalid={Boolean(errors.customerPhone)} /><FieldError message={errors.customerPhone} /></div>
+              <div><label htmlFor="city" className="field-label">المدينة *</label><select id="city" name="city" value={form.city} onChange={updateField} className={`field ${errors.city ? 'field-error' : ''}`} autoComplete="address-level2" aria-invalid={Boolean(errors.city)}><option value="">اختر المدينة</option>{LEBANESE_CITIES.map((city) => <option key={city} value={city}>{city}</option>)}</select><FieldError message={errors.city} /></div>
               <div><label htmlFor="address" className="field-label">العنوان بالتفصيل *</label><input id="address" name="address" value={form.address} onChange={updateField} className={`field ${errors.address ? 'field-error' : ''}`} autoComplete="street-address" placeholder="الحي، الشارع، رقم المبنى" aria-invalid={Boolean(errors.address)} /><FieldError message={errors.address} /></div>
               <div className="sm:col-span-2"><label htmlFor="notes" className="field-label">ملاحظات للطلب <span className="font-normal text-stone">(اختياري)</span></label><textarea id="notes" name="notes" value={form.notes} onChange={updateField} className="field min-h-24 resize-y" placeholder="علامة مميزة قرب العنوان، أو ملاحظة خاصة بالتغليف..." maxLength={500} /></div>
             </div>

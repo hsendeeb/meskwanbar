@@ -9,7 +9,7 @@ const decimalFormatter = new Intl.NumberFormat('ar-SA', {
 /** 185 → "١٨٥" */
 export const formatNumber = (value) => numberFormatter.format(Number(value) || 0);
 
-/** 185 → "١٨٥ ر.س" */
+/** 185 → "١٨٥ $" */
 export const formatPrice = (value) => `${formatNumber(Math.round(Number(value) || 0))} ${CURRENCY}`;
 
 /** 4.8 → "٤٫٨" */

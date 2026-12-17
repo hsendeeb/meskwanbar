@@ -146,7 +146,7 @@ export default function ProductPage() {
             {stock > 0 && stock <= 5 && <p className="mt-3 text-xs font-semibold text-terracotta-700">بقي {formatNumber(stock)} فقط — اطلبه قبل نفاد الكمية.</p>}
 
             <div className="mt-8 grid grid-cols-2 gap-3 rounded-2xl border border-line bg-cream p-5 text-xs leading-6 text-stone-700">
-              <p className="flex items-center gap-2"><Truck size={18} className="shrink-0 text-sage-600" /> توصيل لجميع مدن المملكة</p>
+              <p className="flex items-center gap-2"><Truck size={18} className="shrink-0 text-sage-600" /> توصيل إلى جميع المناطق اللبنانية</p>
               <p className="flex items-center gap-2"><ShieldCheck size={18} className="shrink-0 text-sage-600" /> تغليف آمن وأنيق</p>
             </div>
 

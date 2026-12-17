@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
-import { formatNumber } from '../lib/format';
+import { FREE_SHIPPING_THRESHOLD } from '../lib/constants';
+import { formatNumber, formatPrice } from '../lib/format';
 import Logo from './Logo';
 import SearchDialog from './SearchDialog';
 
@@ -33,7 +34,7 @@ export default function Header() {
   return (
     <>
       <div className="bg-teal-800 px-4 py-2.5 text-center text-[11px] font-semibold tracking-wide text-sand-100 sm:text-xs">
-        شحن مجاني للطلبات فوق ٢٥٠ ر.س <span className="mx-2 text-sage-300">•</span> صُنع بعناية، وصل بلطف
+        شحن مجاني للطلبات فوق {formatPrice(FREE_SHIPPING_THRESHOLD)} <span className="mx-2 text-sage-300">•</span> صُنع بعناية، وصل بلطف
       </div>
       <header className="sticky top-0 z-50 border-b border-line bg-sand">
         <div className="container flex h-[76px] items-center justify-between gap-3">

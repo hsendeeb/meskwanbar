@@ -26,15 +26,15 @@ export default function Footer() {
             <Link className="transition-colors hover:text-cream" to="/">الرئيسية</Link>
             <Link className="transition-colors hover:text-cream" to="/wishlist">قائمة المفضلة</Link>
             <Link className="transition-colors hover:text-cream" to="/checkout">إتمام الطلب</Link>
-            <a className="transition-colors hover:text-cream" href="mailto:hello@meskwanbar.store">تواصل معنا</a>
+            <a className="transition-colors hover:text-cream" href="mailto:raniaassociation0@gmail.com">تواصل معنا</a>
           </div>
         </div>
         <div>
           <h2 className="font-sans text-sm font-bold text-cream">نحن قريبون</h2>
           <div className="mt-5 space-y-4 text-sm leading-6">
-            <a href="mailto:hello@meskwanbar.store" className="flex items-center gap-3 transition-colors hover:text-cream"><Mail size={17} className="text-sage-300" /><span dir="ltr">hello@meskwanbar.store</span></a>
-            <a href="tel:+966500000000" className="flex items-center gap-3 transition-colors hover:text-cream"><Phone size={17} className="text-sage-300" /><span dir="ltr">+966 50 000 0000</span></a>
-            <p className="flex items-center gap-3"><MapPin size={17} className="text-sage-300" />المملكة العربية السعودية</p>
+            <a href="mailto:raniaassociation0@gmail.com" className="flex items-center gap-3 transition-colors hover:text-cream"><Mail size={17} className="text-sage-300" /><span dir="ltr">raniaassociation0@gmail.com</span></a>
+            <a href="tel:+96103059524" className="flex items-center gap-3 transition-colors hover:text-cream"><Phone size={17} className="text-sage-300" /><span dir="ltr">+961 03 059524</span></a>
+            <p className="flex items-center gap-3"><MapPin size={17} className="text-sage-300" />جباع، جنوب لبنان</p>
           </div>
         </div>
       </div>
