@@ -14,8 +14,6 @@ export default function CartDrawer() {
     updateQuantity,
     removeItem,
     count,
-    subtotal,
-    shipping,
     total,
   } = useCart();
   const closeRef = useRef(null);
@@ -94,10 +92,8 @@ export default function CartDrawer() {
               ))}
             </div>
             <footer className="shrink-0 border-t border-line bg-cream px-5 pb-6 pt-5 sm:px-6">
-              <dl className="space-y-2 text-xs">
-                <div className="flex justify-between gap-4"><dt className="text-stone-700">المجموع الفرعي</dt><dd className="font-bold">{formatPrice(subtotal)}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-stone-700">الشحن القياسي</dt><dd className="font-bold">{formatPrice(shipping)}</dd></div>
-                <div className="flex items-baseline justify-between gap-4 border-t border-line pt-3 text-base"><dt className="font-bold">الإجمالي</dt><dd className="font-extrabold text-teal-800">{formatPrice(total)}</dd></div>
+              <dl className="text-base">
+                <div className="flex items-baseline justify-between gap-4"><dt className="font-bold">المجموع</dt><dd className="font-extrabold text-teal-800">{formatPrice(total)}</dd></div>
               </dl>
               <Link to="/checkout" onClick={closeCart} className="btn-primary btn-lg mt-5 w-full">إتمام الطلب <ArrowLeft size={18} /></Link>
               <p className="mt-3 text-center text-[10px] text-stone-700">الأسعار شاملة ضريبة القيمة المضافة</p>

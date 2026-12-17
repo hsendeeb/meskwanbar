@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import ProductVisual from '../components/ProductVisual';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { useCart } from '../context/CartContext';
-import { LEBANESE_CITIES, PAYMENT_METHODS, SHIPPING_METHODS } from '../lib/constants';
+import { DELIVERY_FEE_NOTE, LEBANESE_CITIES, PAYMENT_METHODS, SHIPPING_METHODS } from '../lib/constants';
 import { formatNumber, formatPrice } from '../lib/format';
 import { buildOrderWhatsAppUrl } from '../lib/whatsapp';
 import { createOrder, isLiveBackend } from '../services/api';
@@ -30,8 +30,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [order, setOrder] = useState(location.state?.order || null);
 
-  const shipping = SHIPPING_METHODS[0].cost;
-  const total = subtotal + shipping;
+  const total = subtotal;
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -65,7 +64,7 @@ export default function CheckoutPage() {
         ...form,
         items,
         subtotal,
-        shippingCost: shipping,
+        shippingCost: 0,
         discount: 0,
         total,
         promoCode: null,
@@ -106,7 +105,9 @@ export default function CheckoutPage() {
               </div>
               <dl className="mt-6 space-y-3 border-t border-line pt-5 text-xs">
                 <div className="flex justify-between"><dt className="text-stone-700">المجموع الفرعي</dt><dd>{formatPrice(order.subtotal)}</dd></div>
-                <div className="flex justify-between"><dt className="text-stone-700">{shippingLabel}</dt><dd>{formatPrice(order.shippingCost)}</dd></div>
+                {order.shippingCost > 0
+                   ? <div className="flex justify-between"><dt className="text-stone-700">{shippingLabel}</dt><dd>{formatPrice(order.shippingCost)}</dd></div>
+                   : <div className="flex justify-between gap-4"><dt className="text-stone-700">رسوم التوصيل</dt><dd className="text-left">تحددها شركة التوصيل</dd></div>}
                 <div className="flex justify-between border-t border-line pt-3 text-base font-extrabold"><dt>الإجمالي</dt><dd>{formatPrice(order.total)}</dd></div>
               </dl>
             </div>
@@ -158,7 +159,8 @@ export default function CheckoutPage() {
           <div className="border-b border-line bg-sage-50 px-5 py-5"><h2 id="order-summary" className="font-sans text-base font-extrabold">ملخص طلبك</h2><p className="mt-1 text-[11px] text-stone-700">{formatNumber(items.length)} {items.length === 1 ? 'صنف' : 'أصناف'}</p></div>
           <div className="max-h-80 overflow-y-auto px-5">{items.map((item) => <div key={item.key} className="flex gap-3 border-b border-line py-4 last:border-0"><ProductVisual src={item.imageUrl} alt={item.nameAr} className="h-16 w-14 shrink-0 rounded-lg" /><div className="min-w-0 flex-1"><p className="truncate font-display text-lg font-bold">{item.nameAr}</p><p className="mt-1 text-[10px] text-stone-700">{item.variantLabel && `${item.variantLabel} · `}الكمية {formatNumber(item.quantity)}</p></div><span className="shrink-0 text-xs font-bold">{formatPrice(item.price * item.quantity)}</span></div>)}</div>
           <div className="border-t border-line p-5">
-            <dl className="space-y-3 text-xs"><div className="flex justify-between"><dt className="text-stone-700">المجموع الفرعي</dt><dd className="font-bold">{formatPrice(subtotal)}</dd></div><div className="flex justify-between"><dt className="text-stone-700">الشحن</dt><dd className="font-bold">{formatPrice(shipping)}</dd></div><div className="flex items-baseline justify-between border-t border-line pt-4"><dt className="text-sm font-extrabold">الإجمالي</dt><dd className="text-xl font-extrabold text-teal-800">{formatPrice(total)}</dd></div></dl>
+            <dl className="text-xs"><div className="flex items-baseline justify-between"><dt className="text-sm font-extrabold">المجموع</dt><dd className="text-xl font-extrabold text-teal-800">{formatPrice(total)}</dd></div></dl>
+            <p className="mt-3 flex items-start gap-2 rounded-xl bg-sage-50 px-3 py-2.5 text-[11px] font-semibold leading-6 text-teal-800"><Truck size={15} className="mt-1 shrink-0" />{DELIVERY_FEE_NOTE}</p>
             <p className="mt-2 text-left text-[10px] text-stone-700">شامل ضريبة القيمة المضافة</p>
             {submitError && <div className="mt-5 rounded-xl bg-terracotta-50 px-4 py-3 text-xs font-semibold leading-6 text-terracotta-800" role="alert">{submitError}</div>}
             <button type="submit" className="btn-primary btn-lg mt-6 w-full" disabled={submitting || !isLiveBackend}>{submitting ? <LoaderCircle size={19} className="animate-spin" /> : <WhatsAppIcon size={19} />}{submitting ? 'جارٍ تجهيز الطلب...' : 'إتمام الطلب عبر WhatsApp'}</button>

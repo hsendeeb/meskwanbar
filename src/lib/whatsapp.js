@@ -1,10 +1,8 @@
-import { PAYMENT_METHODS, SHIPPING_METHODS, WHATSAPP_NUMBER } from './constants';
+import { PAYMENT_METHODS, WHATSAPP_NUMBER } from './constants';
 import { formatNumber, formatPrice } from './format';
 
 /** Build the order details message sent to the store's WhatsApp number. */
 export function buildOrderWhatsAppMessage(order) {
-  const shippingLabel =
-    SHIPPING_METHODS.find((method) => method.id === order.shippingMethod)?.title || 'شحن قياسي';
   const paymentLabel =
     PAYMENT_METHODS.find((method) => method.id === order.paymentMethod)?.title || 'الدفع عند الاستلام';
 
@@ -31,10 +29,7 @@ export function buildOrderWhatsAppMessage(order) {
   lines.push(
     '',
     '*ملخص الطلب*',
-    `المجموع الفرعي: ${formatPrice(order.subtotal)}`,
-    `الشحن: ${formatPrice(order.shippingCost)}`,
-    `الإجمالي: ${formatPrice(order.total)}`,
-    `طريقة الشحن: ${shippingLabel}`,
+    `المجموع: ${formatPrice(order.total)}`,
     `طريقة الدفع: ${paymentLabel}`
   );
 

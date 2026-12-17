@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { STANDARD_SHIPPING_COST } from '../lib/constants';
 
 const CartContext = createContext(null);
 
@@ -129,13 +128,11 @@ export function CartProvider({ children }) {
       0
     );
     const savings = Math.max(0, compareTotal - subtotal);
-    const shipping = items.length > 0 ? STANDARD_SHIPPING_COST : 0;
     return {
       count,
       subtotal,
       savings,
-      shipping,
-      total: subtotal + shipping,
+      total: subtotal,
     };
   }, [items]);
 

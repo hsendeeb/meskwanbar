@@ -3,8 +3,8 @@
  * Prices are in US dollars ($).
  */
 export const CURRENCY = '$';
-export const STANDARD_SHIPPING_COST = 25;
 export const TAX_NOTE = 'الأسعار شاملة ضريبة القيمة المضافة';
+export const DELIVERY_FEE_NOTE = 'رسوم التوصيل تحددها شركة التوصيل وتُدفع عند الاستلام.';
 
 /** Store WhatsApp number in international format (digits only, no plus or leading zero). */
 export const WHATSAPP_NUMBER = '9613059524';
@@ -14,7 +14,6 @@ export const SHIPPING_METHODS = [
     id: 'standard',
     title: 'شحن قياسي',
     description: 'التوصيل خلال 2–4 أيام عمل',
-    cost: STANDARD_SHIPPING_COST,
   },
 ];
 
