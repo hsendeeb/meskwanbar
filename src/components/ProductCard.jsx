@@ -1,4 +1,4 @@
-import { Heart, ShoppingBag, Star } from 'lucide-react';
+import { Heart, Plus, ShoppingCart, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
@@ -16,6 +16,7 @@ export default function ProductCard({ product }) {
   const stock = variant?.stock ?? product.stock;
   const saved = isWishlisted(product.id);
   const discount = getDiscountPercent(price, compareAtPrice);
+  const cartLabel = stock <= 0 ? `${product.nameAr} غير متوفر` : `إضافة ${product.nameAr} إلى السلة`;
 
   const addToCart = () => {
     addItem(product, variant, 1);
@@ -24,13 +25,13 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <article className="group min-w-0">
+    <article className="group min-w-0 overflow-hidden rounded-xl border border-line bg-white">
       <div className="relative">
         <Link to={`/product/${product.slug}`} aria-label={`عرض ${product.nameAr}`}>
           <ProductVisual
             src={product.imageUrl}
             alt={product.nameAr}
-            className="aspect-[4/5] rounded-xl border border-line/70"
+            className="aspect-[4/5] border-b border-line/70 bg-white"
             imageClassName="group-hover:scale-[1.035]"
           />
         </Link>
@@ -48,7 +49,7 @@ export default function ProductCard({ product }) {
           <Heart size={18} fill={saved ? 'currentColor' : 'none'} className={saved ? 'animate-pop' : ''} />
         </button>
       </div>
-      <div className="px-1 pt-4">
+      <div className="p-4">
         {product.categoryNameAr && <p className="mb-1 text-[11px] font-semibold text-sage-600">{product.categoryNameAr}</p>}
         <Link to={`/product/${product.slug}`} className="block font-display text-[23px] font-bold leading-snug transition-colors hover:text-teal-700">
           {product.nameAr}
@@ -72,10 +73,16 @@ export default function ProductCard({ product }) {
             type="button"
             onClick={addToCart}
             disabled={stock <= 0}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sage-100 text-teal-700 transition-colors hover:bg-teal-700 hover:text-cream disabled:cursor-not-allowed disabled:opacity-40"
-            aria-label={stock <= 0 ? `${product.nameAr} غير متوفر` : `إضافة ${product.nameAr} إلى السلة`}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-cream transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40"
+            aria-label={cartLabel}
+            title={cartLabel}
           >
-            <ShoppingBag size={17} strokeWidth={1.8} />
+            <span className="relative flex items-center justify-center" aria-hidden="true">
+              <ShoppingCart size={20} strokeWidth={1.9} />
+              <span className="absolute -left-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-cream text-teal-800 ring-2 ring-teal-700">
+                <Plus size={11} strokeWidth={2.8} />
+              </span>
+            </span>
           </button>
         </div>
         {stock <= 0 && <p className="mt-2 text-[11px] font-semibold text-terracotta-700">نفدت الكمية مؤقتاً</p>}
