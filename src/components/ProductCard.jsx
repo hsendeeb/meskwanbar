@@ -24,7 +24,7 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <article className="group min-w-0 overflow-hidden rounded-xl border border-line bg-white">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-white">
       <div className="relative">
         <Link to={`/product/${product.slug}`} aria-label={`عرض ${product.nameAr}`}>
           <ProductVisual
@@ -48,9 +48,9 @@ export default function ProductCard({ product }) {
           <Heart size={18} fill={saved ? 'currentColor' : 'none'} className={saved ? 'animate-pop' : ''} />
         </button>
       </div>
-      <div className="p-4">
+      <div className="flex flex-1 flex-col p-4">
         {product.categoryNameAr && <p className="mb-1 text-[11px] font-semibold text-sage-600">{product.categoryNameAr}</p>}
-        <Link to={`/product/${product.slug}`} className="block font-product text-[23px] font-bold leading-snug transition-colors hover:text-teal-700">
+        <Link to={`/product/${product.slug}`} className="block font-product text-base font-bold leading-snug transition-colors hover:text-teal-700 sm:text-xl">
           {product.nameAr}
         </Link>
         {(product.notesSummaryAr || product.shortDescriptionAr) && (
@@ -63,29 +63,31 @@ export default function ProductCard({ product }) {
             <span>({formatNumber(product.reviewsCount)})</span>
           </div>
         )}
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-sm font-extrabold text-teal-800">{formatPrice(price)}</span>
-            {variant?.label && <span className="text-[11px] font-semibold text-stone-700">· {variant.label}</span>}
-            {compareAtPrice > price && <del className="text-[11px] text-stone">{formatPrice(compareAtPrice)}</del>}
-          </div>
-          <button
-            type="button"
-            onClick={addToCart}
-            disabled={stock <= 0}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-cream transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40"
-            aria-label={cartLabel}
-            title={cartLabel}
-          >
-            <span className="relative flex items-center justify-center" aria-hidden="true">
-              <ShoppingCart size={20} strokeWidth={1.9} />
-              <span className="absolute -left-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-cream text-teal-800 ring-2 ring-teal-700">
-                <Plus size={11} strokeWidth={2.8} />
-              </span>
-            </span>
-          </button>
+        <div className="mt-3 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+          <span className="text-sm font-extrabold text-teal-800">{formatPrice(price)}</span>
+          {variant?.label && <span className="text-[11px] font-semibold text-stone-700">· {variant.label}</span>}
+          {compareAtPrice > price && <del className="text-[11px] text-stone">{formatPrice(compareAtPrice)}</del>}
         </div>
         {stock <= 0 && <p className="mt-2 text-[11px] font-semibold text-terracotta-700">نفدت الكمية مؤقتاً</p>}
+        <div className="mt-auto pt-3">
+          <div className="flex justify-end border-t border-line/70 pt-3">
+            <button
+              type="button"
+              onClick={addToCart}
+              disabled={stock <= 0}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-cream transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40"
+              aria-label={cartLabel}
+              title={cartLabel}
+            >
+              <span className="relative flex items-center justify-center" aria-hidden="true">
+                <ShoppingCart size={20} strokeWidth={1.9} />
+                <span className="absolute -left-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-cream text-teal-800 ring-2 ring-teal-700">
+                  <Plus size={11} strokeWidth={2.8} />
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
     </article>
   );

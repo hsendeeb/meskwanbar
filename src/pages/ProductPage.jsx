@@ -120,7 +120,7 @@ export default function ProductPage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 {product.categoryNameAr && <Link to={`/shop?category=${encodeURIComponent(product.categorySlug)}`} className="text-xs font-bold text-sage-600 hover:text-teal-800">{product.categoryNameAr}</Link>}
-                <h1 className="mt-2 font-product text-5xl font-bold leading-tight sm:text-6xl">{product.nameAr}</h1>
+                <h1 className="mt-2 font-product text-4xl font-bold leading-tight sm:text-5xl">{product.nameAr}</h1>
                 {product.nameEn && <p dir="ltr" className="mt-2 text-left text-xs tracking-wide text-stone">{product.nameEn}</p>}
               </div>
               <button type="button" onClick={() => toggleWishlist(product)} className={`icon-btn shrink-0 border border-line bg-cream ${saved ? 'text-terracotta-600' : ''}`} aria-label={saved ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'} aria-pressed={saved}><Heart size={21} fill={saved ? 'currentColor' : 'none'} /></button>
