@@ -101,7 +101,7 @@ export default function CheckoutPage() {
             <div className="p-6 sm:p-8">
               <h2 className="font-sans text-sm font-extrabold">ملخص الطلب</h2>
               <div className="mt-5 divide-y divide-line">
-                {order.items.map((item) => <div key={item.key} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0"><div><p className="font-display text-xl font-bold">{item.nameAr}</p><p className="mt-1 text-xs text-stone-700">{item.variantLabel && `${item.variantLabel} · `}الكمية: {formatNumber(item.quantity)}</p></div><span className="shrink-0 text-sm font-bold">{formatPrice(item.price * item.quantity)}</span></div>)}
+                {order.items.map((item) => <div key={item.key} className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0"><div><p className="font-product text-xl font-bold">{item.nameAr}</p><p className="mt-1 text-xs text-stone-700">{item.variantLabel && `${item.variantLabel} · `}الكمية: {formatNumber(item.quantity)}</p></div><span className="shrink-0 text-sm font-bold">{formatPrice(item.price * item.quantity)}</span></div>)}
               </div>
               <dl className="mt-6 space-y-3 border-t border-line pt-5 text-xs">
                 <div className="flex justify-between"><dt className="text-stone-700">المجموع الفرعي</dt><dd>{formatPrice(order.subtotal)}</dd></div>
@@ -157,7 +157,7 @@ export default function CheckoutPage() {
 
         <aside className="surface-card overflow-hidden lg:sticky lg:top-28" aria-labelledby="order-summary">
           <div className="border-b border-line bg-sage-50 px-5 py-5"><h2 id="order-summary" className="font-sans text-base font-extrabold">ملخص طلبك</h2><p className="mt-1 text-[11px] text-stone-700">{formatNumber(items.length)} {items.length === 1 ? 'صنف' : 'أصناف'}</p></div>
-          <div className="max-h-80 overflow-y-auto px-5">{items.map((item) => <div key={item.key} className="flex gap-3 border-b border-line py-4 last:border-0"><ProductVisual src={item.imageUrl} alt={item.nameAr} className="h-16 w-14 shrink-0 rounded-lg" /><div className="min-w-0 flex-1"><p className="truncate font-display text-lg font-bold">{item.nameAr}</p><p className="mt-1 text-[10px] text-stone-700">{item.variantLabel && `${item.variantLabel} · `}الكمية {formatNumber(item.quantity)}</p></div><span className="shrink-0 text-xs font-bold">{formatPrice(item.price * item.quantity)}</span></div>)}</div>
+          <div className="max-h-80 overflow-y-auto px-5">{items.map((item) => <div key={item.key} className="flex gap-3 border-b border-line py-4 last:border-0"><ProductVisual src={item.imageUrl} alt={item.nameAr} className="h-16 w-14 shrink-0 rounded-lg" /><div className="min-w-0 flex-1"><p className="truncate font-product text-lg font-bold">{item.nameAr}</p><p className="mt-1 text-[10px] text-stone-700">{item.variantLabel && `${item.variantLabel} · `}الكمية {formatNumber(item.quantity)}</p></div><span className="shrink-0 text-xs font-bold">{formatPrice(item.price * item.quantity)}</span></div>)}</div>
           <div className="border-t border-line p-5">
             <dl className="text-xs"><div className="flex items-baseline justify-between"><dt className="text-sm font-extrabold">المجموع</dt><dd className="text-xl font-extrabold text-teal-800">{formatPrice(total)}</dd></div></dl>
             <p className="mt-3 flex items-start gap-2 rounded-xl bg-sage-50 px-3 py-2.5 text-[11px] font-semibold leading-6 text-teal-800"><Truck size={15} className="mt-1 shrink-0" />{DELIVERY_FEE_NOTE}</p>

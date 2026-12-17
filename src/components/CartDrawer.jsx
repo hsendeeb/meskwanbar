@@ -78,7 +78,7 @@ export default function CartDrawer() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <Link to={`/product/${item.slug}`} onClick={closeCart} className="block font-display text-xl font-bold leading-snug hover:text-teal-700">{item.nameAr}</Link>
+                        <Link to={`/product/${item.slug}`} onClick={closeCart} className="block font-product text-xl font-bold leading-snug hover:text-teal-700">{item.nameAr}</Link>
                         {item.variantLabel && <p className="mt-1 text-[11px] text-stone-700">{item.variantLabel}</p>}
                       </div>
                       <button type="button" onClick={() => removeItem(item.key)} className="rounded-md p-1.5 text-stone transition-colors hover:bg-terracotta-50 hover:text-terracotta-700" aria-label={`حذف ${item.nameAr} من السلة`}><Trash2 size={16} /></button>

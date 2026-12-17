@@ -53,6 +53,7 @@ export default {
       fontFamily: {
         sans: ['Cairo', 'Tajawal', 'Segoe UI', 'system-ui', 'sans-serif'],
         display: ['Amiri', 'Cairo', 'serif'],
+        product: ['Tajawal', 'Cairo', 'Segoe UI', 'system-ui', 'sans-serif'],
       },
       container: {
         center: true,

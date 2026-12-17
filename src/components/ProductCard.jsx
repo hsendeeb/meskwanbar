@@ -50,7 +50,7 @@ export default function ProductCard({ product }) {
       </div>
       <div className="p-4">
         {product.categoryNameAr && <p className="mb-1 text-[11px] font-semibold text-sage-600">{product.categoryNameAr}</p>}
-        <Link to={`/product/${product.slug}`} className="block font-display text-[23px] font-bold leading-snug transition-colors hover:text-teal-700">
+        <Link to={`/product/${product.slug}`} className="block font-product text-[23px] font-bold leading-snug transition-colors hover:text-teal-700">
           {product.nameAr}
         </Link>
         {(product.notesSummaryAr || product.shortDescriptionAr) && (
