@@ -27,6 +27,12 @@ const CATEGORY_STYLES = {
     muted: 'text-violet-800',
     line: 'border-violet-200',
   },
+  herbs: {
+    card: 'border-emerald-200 bg-emerald-50 hover:border-emerald-400',
+    text: 'text-emerald-950',
+    muted: 'text-emerald-800',
+    line: 'border-emerald-200',
+  },
 };
 
 const FALLBACK_STYLE = {
@@ -66,6 +72,29 @@ function CategoryArtwork({ slug }) {
         <path d="M58 118c11-21 21-36 34-53M203 126c-2-24 8-43 27-55 3 25-6 44-27 55Z" fill="#bbf7d0" {...common} />
         <path d="M204 124c7-19 14-32 24-45" {...common} />
         <circle cx="209" cy="39" r="5" fill="#fb7185" stroke="none" /><circle cx="226" cy="29" r="3" fill="#fb7185" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (slug === 'herbs') {
+    return (
+      <svg viewBox="0 0 280 150" className="h-full w-full text-emerald-800" aria-hidden="true">
+        <path d="M35 130c55 8 151 8 211-1" {...common} opacity=".35" />
+        <path d="M60 121C63 83 79 48 105 24M220 122c-2-36-16-67-39-91" {...common} />
+        <path d="M79 69C61 69 51 58 51 44c17-1 29 8 28 25Z" {...common} fill="#6ee7b7" />
+        <path d="M88 51c2-17 13-27 27-29 2 16-7 28-27 29Z" {...common} fill="#a7f3d0" />
+        <path d="M68 94c-17 1-28-7-31-20 15-4 29 3 31 20Z" {...common} fill="#a7f3d0" />
+        <path d="M200 72c17 0 27-10 28-23-16-2-28 7-28 23Z" {...common} fill="#6ee7b7" />
+        <path d="M190 51c-1-16-11-26-25-28-3 15 5 27 25 28Z" {...common} fill="#a7f3d0" />
+        <path d="M213 96c16 2 28-5 32-17-14-5-28 2-32 17Z" {...common} fill="#a7f3d0" />
+        <path d="m160 66 38-45" {...common} strokeWidth="14" />
+        <path d="m160 66 38-45" {...common} stroke="#a7f3d0" strokeWidth="8" />
+        <path d="M91 69h98l-8 43c-2 12-11 20-23 20h-36c-12 0-21-8-23-20Z" {...common} fill="#6ee7b7" />
+        <path d="M84 60h112c6 0 10 4 10 9s-4 9-10 9H84c-6 0-10-4-10-9s4-9 10-9Z" {...common} fill="#ecfdf5" />
+        <path d="M112 132h57M103 91c19 10 46 12 72 2" {...common} opacity=".65" />
+        <path d="M135 108c4-14 15-21 29-19-1 15-11 23-29 19Zm0 0c-9-10-20-11-29-5 5 12 16 15 29 5Z" {...common} fill="#059669" />
+        <circle cx="48" cy="35" r="5" {...common} fill="#fcd34d" />
+        <circle cx="229" cy="30" r="4" {...common} fill="#fcd34d" />
       </svg>
     );
   }
