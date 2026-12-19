@@ -24,6 +24,7 @@ export function buildOrderWhatsAppMessage(order) {
     lines.push(
       `• ${item.nameAr}${variant} × ${formatNumber(item.quantity)} — ${formatPrice(item.price * item.quantity)}`
     );
+    if (item.imageUrl) lines.push(`صورة المنتج: ${item.imageUrl}`);
   }
 
   lines.push(
