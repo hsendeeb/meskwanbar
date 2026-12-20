@@ -116,15 +116,13 @@ export async function getCategories() {
   return (data || []).map(mapCategoryRow);
 }
 
-export async function getProducts({ category = null, sort = 'featured', search = '', limit, ids = null } = {}) {
-  if (!isLiveBackend) return [];
+function buildProductsQuery({ category = null, sort = 'featured', search = '', ids = null, count = null } = {}) {
   const select = category ? '*, categories!inner ( slug, name_ar )' : '*, categories ( slug, name_ar )';
-  let query = supabase.from('products').select(select);
+  let query = count
+    ? supabase.from('products').select(select, { count })
+    : supabase.from('products').select(select);
   if (category) query = query.eq('categories.slug', category);
-  if (Array.isArray(ids)) {
-    if (!ids.length) return [];
-    query = query.in('id', ids);
-  }
+  if (Array.isArray(ids)) query = query.in('id', ids);
   const cleanSearch = String(search || '').replace(/[%,()]/g, ' ').trim();
   if (cleanSearch) {
     query = query.or(
@@ -133,21 +131,47 @@ export async function getProducts({ category = null, sort = 'featured', search =
   }
   switch (sort) {
     case 'price-asc':
-      query = query.order('price', { ascending: true });
+      query = query.order('price', { ascending: true }).order('created_at', { ascending: false }).order('id', { ascending: true });
       break;
     case 'price-desc':
-      query = query.order('price', { ascending: false });
+      query = query.order('price', { ascending: false }).order('created_at', { ascending: false }).order('id', { ascending: true });
       break;
     case 'newest':
-      query = query.order('created_at', { ascending: false });
+      query = query.order('created_at', { ascending: false }).order('id', { ascending: true });
       break;
     default:
-      query = query.order('is_featured', { ascending: false }).order('is_bestseller', { ascending: false }).order('rating', { ascending: false });
+      query = query
+        .order('is_featured', { ascending: false })
+        .order('is_bestseller', { ascending: false })
+        .order('rating', { ascending: false })
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: true });
   }
-  if (limit) query = query.limit(limit);
+  return query;
+}
+
+export async function getProducts({ category = null, sort = 'featured', search = '', limit, offset = 0, ids = null } = {}) {
+  if (!isLiveBackend) return [];
+  if (Array.isArray(ids) && !ids.length) return [];
+  let query = buildProductsQuery({ category, sort, search, ids });
+  if (limit) query = query.range(offset, offset + limit - 1);
   const { data, error } = await query;
   if (error) throw new ApiError('تعذّر تحميل المنتجات. حاول تحديث الصفحة.', error.code);
   return (data || []).map(mapProductRow);
+}
+
+export async function getProductsPage({ category = null, sort = 'featured', search = '', limit = 30, offset = 0 } = {}) {
+  if (!isLiveBackend) return { items: [], total: 0, hasMore: false };
+  const safeOffset = Math.max(0, Number(offset) || 0);
+  const safeLimit = Math.max(1, Number(limit) || 30);
+  const query = buildProductsQuery({ category, sort, search, count: 'exact' }).range(safeOffset, safeOffset + safeLimit - 1);
+  const { data, count, error } = await query;
+  if (error) throw new ApiError('تعذّر تحميل المنتجات. حاول تحديث الصفحة.', error.code);
+  const items = (data || []).map(mapProductRow);
+  const hasExactCount = typeof count === 'number';
+  const total = hasExactCount ? count : safeOffset + items.length;
+  const hasMore = hasExactCount ? safeOffset + items.length < count : items.length === safeLimit;
+  return { items, total, hasMore };
 }
 
 export async function getBestSellers(limit = 8) {

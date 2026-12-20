@@ -1,10 +1,11 @@
-import { ArrowLeft, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, ChevronDown, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import BotanicalSpinner from '../components/BotanicalSpinner';
 import ProductGrid from '../components/ProductGrid';
-import { SHOP_FILTERS, SORT_OPTIONS } from '../lib/constants';
-import { productCountLabel } from '../lib/format';
-import { getCategories, getProducts, isLiveBackend } from '../services/api';
+import { SHOP_FILTERS, SHOP_PAGE_SIZE, SORT_OPTIONS } from '../lib/constants';
+import { formatNumber, productCountLabel } from '../lib/format';
+import { getCategories, getProductsPage, isLiveBackend } from '../services/api';
 
 export default function ShopPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -15,8 +16,17 @@ export default function ShopPage() {
   const [searchInput, setSearchInput] = useState(query);
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(isLiveBackend);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
+  const [loadMoreError, setLoadMoreError] = useState('');
+
+  const sentinelRef = useRef(null);
+  const requestIdRef = useRef(0);
+  const nextOffsetRef = useRef(0);
+  const loadingMoreRef = useRef(false);
 
   useEffect(() => setSearchInput(query), [query]);
 
@@ -27,24 +37,103 @@ export default function ShopPage() {
   }, []);
 
   const loadProducts = useCallback(async () => {
+    requestIdRef.current += 1;
+    const requestId = requestIdRef.current;
+    loadingMoreRef.current = false;
+    nextOffsetRef.current = 0;
+    setLoadingMore(false);
+    setLoadMoreError('');
+    setHasMore(false);
+
     if (!isLiveBackend) {
       setProducts([]);
+      setTotalCount(0);
       setLoading(false);
       return;
     }
+
     setLoading(true);
     setError('');
     try {
-      setProducts(await getProducts({ category: category || null, search: query, sort }));
+      const page = await getProductsPage({
+        category: category || null,
+        search: query,
+        sort,
+        limit: SHOP_PAGE_SIZE,
+        offset: 0,
+      });
+      if (requestId !== requestIdRef.current) return;
+      nextOffsetRef.current = page.items.length;
+      setProducts(page.items);
+      setTotalCount(page.total);
+      setHasMore(page.hasMore);
     } catch (requestError) {
+      if (requestId !== requestIdRef.current) return;
       setProducts([]);
+      setTotalCount(0);
+      setHasMore(false);
       setError(requestError.message);
     } finally {
-      setLoading(false);
+      if (requestId === requestIdRef.current) {
+        setLoading(false);
+      }
     }
   }, [category, query, sort]);
 
   useEffect(() => { loadProducts(); }, [loadProducts]);
+
+  const loadMoreProducts = useCallback(async () => {
+    if (!isLiveBackend || loading || loadingMoreRef.current || !hasMore) return;
+    const requestId = requestIdRef.current;
+    const offset = nextOffsetRef.current;
+    loadingMoreRef.current = true;
+    setLoadingMore(true);
+    setLoadMoreError('');
+
+    try {
+      const page = await getProductsPage({
+        category: category || null,
+        search: query,
+        sort,
+        limit: SHOP_PAGE_SIZE,
+        offset,
+      });
+      if (requestId !== requestIdRef.current) return;
+      nextOffsetRef.current = offset + page.items.length;
+      setProducts((current) => {
+        const seen = new Set(current.map((item) => item.id));
+        const fresh = page.items.filter((item) => !seen.has(item.id));
+        return fresh.length ? [...current, ...fresh] : current;
+      });
+      setTotalCount(page.total);
+      setHasMore(page.hasMore && page.items.length > 0);
+    } catch (requestError) {
+      if (requestId !== requestIdRef.current) return;
+      setLoadMoreError(requestError.message || 'تعذّر تحميل المزيد من المنتجات.');
+    } finally {
+      if (requestId === requestIdRef.current) {
+        loadingMoreRef.current = false;
+        setLoadingMore(false);
+      }
+    }
+  }, [category, hasMore, loading, query, sort]);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || loading || loadingMore || Boolean(error) || Boolean(loadMoreError) || !hasMore) {
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          loadMoreProducts();
+        }
+      },
+      { rootMargin: '0px 0px 300px 0px', threshold: 0 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [error, hasMore, loadMoreError, loadMoreProducts, loading, loadingMore, products.length]);
 
   const filters = useMemo(() => {
     if (!categories.length) return SHOP_FILTERS;
@@ -73,6 +162,11 @@ export default function ShopPage() {
   const activeCategory = filters.find((filter) => filter.category === category);
   const heading = query ? `نتائج البحث عن «${query}»` : activeCategory?.category ? activeCategory.label : 'كل ما تحتاجه لطقوسك';
   const hasFilters = Boolean(query || category || requestedSort !== 'featured');
+  const countSummary = loading
+    ? 'جارٍ التحميل...'
+    : totalCount > products.length
+      ? `عرض ${formatNumber(products.length)} من ${productCountLabel(totalCount)}`
+      : productCountLabel(totalCount || products.length);
 
   return (
     <>
@@ -103,7 +197,7 @@ export default function ShopPage() {
             })}
           </div>
           <div className="flex items-center justify-between gap-4 lg:justify-end">
-            <p className="shrink-0 text-xs text-stone-700" aria-live="polite">{loading ? 'جارٍ التحميل...' : productCountLabel(products.length)}</p>
+            <p className="shrink-0 text-xs text-stone-700" aria-live="polite">{countSummary}</p>
             <div className="relative">
               <label htmlFor="product-sort" className="sr-only">ترتيب المنتجات</label>
               <select id="product-sort" value={sort} onChange={(event) => updateParams({ sort: event.target.value === 'featured' ? '' : event.target.value })} className="h-10 appearance-none rounded-lg border border-line bg-cream py-0 pl-9 pr-4 text-xs font-semibold text-stone-800 outline-none transition-colors hover:border-sage-400 focus:border-primary">
@@ -131,6 +225,31 @@ export default function ShopPage() {
             emptyDescription={hasFilters ? 'جرّب عبارة بحث أقصر أو تصنيفاً آخر، أو امسح عوامل التصفية لعرض المجموعة كاملة.' : isLiveBackend ? 'أضف منتجاتك إلى جدول products في Supabase وستظهر هنا تلقائياً.' : 'اربط مشروع Supabase من ملف .env ثم أضف منتجاتك وتصنيفاتك.'}
             emptyAction={hasFilters ? <button type="button" onClick={reset} className="btn-primary btn-md">عرض كل المنتجات</button> : null}
           />
+
+          {!loading && !error && products.length > 0 && (
+            <div className="mt-10">
+              {hasMore && <div ref={sentinelRef} className="h-1 w-full" aria-hidden="true" />}
+
+              {loadingMore && <BotanicalSpinner />}
+
+              {!loadingMore && loadMoreError && (
+                <div className="mx-auto flex max-w-md flex-col items-center gap-3 rounded-2xl border border-terracotta-200 bg-terracotta-50/70 px-5 py-5 text-center" role="alert">
+                  <p className="text-xs font-semibold leading-6 text-terracotta-800">{loadMoreError}</p>
+                  <button type="button" onClick={loadMoreProducts} className="btn-outline btn-sm border-terracotta-300 text-terracotta-700 hover:border-terracotta-700 hover:bg-terracotta-700">
+                    <RotateCcw size={15} /> حاول مرة أخرى
+                  </button>
+                </div>
+              )}
+
+              {!hasMore && products.length > SHOP_PAGE_SIZE && (
+                <div className="flex items-center justify-center gap-3 py-4 text-xs font-semibold text-stone-700">
+                  <span className="h-px w-10 bg-line sm:w-14" aria-hidden="true" />
+                  <span>وصلت إلى نهاية المجموعة</span>
+                  <span className="h-px w-10 bg-line sm:w-14" aria-hidden="true" />
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
     </>

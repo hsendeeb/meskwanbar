@@ -3,6 +3,7 @@
  * Prices are in US dollars ($).
  */
 export const CURRENCY = '$';
+export const SHOP_PAGE_SIZE = 30;
 export const TAX_NOTE = 'الأسعار شاملة ضريبة القيمة المضافة';
 export const DELIVERY_FEE_NOTE = 'رسوم التوصيل تحددها شركة التوصيل وتُدفع عند الاستلام.';
 
