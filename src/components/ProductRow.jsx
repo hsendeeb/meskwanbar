@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from './ProductCard';
 
-export default function ProductRow({ title, description = '', category = '', products = [], loading = false }) {
+export default function ProductRow({ title, description = '', category = '', products = [], loading = false, showAll = true }) {
   const rowRef = useRef(null);
   const scroll = (direction) => {
     rowRef.current?.scrollBy({ left: direction * 320, behavior: 'smooth' });
@@ -17,7 +17,7 @@ export default function ProductRow({ title, description = '', category = '', pro
           {description && <p className="mt-2 max-w-xl text-sm leading-7 text-stone-700">{description}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          {category && <Link to={`/shop?category=${encodeURIComponent(category)}`} className="ml-2 hidden text-xs font-extrabold text-teal-700 underline decoration-teal-300 underline-offset-8 hover:decoration-teal-700 sm:block">عرض الكل</Link>}
+          {category && showAll && <Link to={`/shop?category=${encodeURIComponent(category)}`} className="ml-2 hidden text-xs font-extrabold text-teal-700 underline decoration-teal-300 underline-offset-8 hover:decoration-teal-700 sm:block">عرض الكل</Link>}
           {!loading && products.length > 1 && (
             <>
               <button type="button" onClick={() => scroll(1)} className="icon-btn border border-line bg-cream" aria-label={`المنتجات السابقة في ${title}`}><ArrowRight size={18} /></button>
@@ -45,7 +45,7 @@ export default function ProductRow({ title, description = '', category = '', pro
           ))
         )}
       </div>
-      {category && <Link to={`/shop?category=${encodeURIComponent(category)}`} className="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-teal-700 sm:hidden">عرض كل {title} <ArrowLeft size={15} /></Link>}
+      {category && showAll && <Link to={`/shop?category=${encodeURIComponent(category)}`} className="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-teal-700 sm:hidden">عرض كل {title} <ArrowLeft size={15} /></Link>}
     </div>
   );
 }

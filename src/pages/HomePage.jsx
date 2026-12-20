@@ -1,10 +1,10 @@
 import { ArrowLeft } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CategoryScroller from '../components/CategoryScroller';
 import ProductGrid from '../components/ProductGrid';
 import ProductRow from '../components/ProductRow';
-import { getCategories, getProducts, isLiveBackend } from '../services/api';
+import { getCategories, getProductsPage, isLiveBackend } from '../services/api';
 
 const FALLBACK_CATEGORIES = [
   { slug: 'perfumes', nameAr: 'العطور', tagline: 'روائح يومية وشرقية' },
@@ -13,9 +13,12 @@ const FALLBACK_CATEGORIES = [
   { slug: 'gift-sets', nameAr: 'مجموعات الهدايا', tagline: 'اختيارات جاهزة لمن تحب' },
 ];
 
+/** Number of products to preview per category on the home page. */
+const HOME_CATEGORY_LIMIT = 10;
+
 export default function HomePage() {
-  const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [sections, setSections] = useState([]);
   const [loading, setLoading] = useState(isLiveBackend);
   const [error, setError] = useState('');
 
@@ -26,27 +29,47 @@ export default function HomePage() {
     }
     setLoading(true);
     setError('');
-    const [productResult, categoryResult] = await Promise.allSettled([
-      getProducts({ sort: 'featured' }),
-      getCategories(),
-    ]);
-    if (productResult.status === 'fulfilled') setProducts(productResult.value);
-    else setError(productResult.reason?.message || 'تعذّر تحميل المنتجات.');
-    if (categoryResult.status === 'fulfilled') setCategories(categoryResult.value);
-    setLoading(false);
+    try {
+      let loadedCategories = [];
+      try {
+        loadedCategories = await getCategories();
+      } catch {
+        loadedCategories = [];
+      }
+      const visibleCategories = loadedCategories.length ? loadedCategories : FALLBACK_CATEGORIES;
+      setCategories(loadedCategories);
+
+      const results = await Promise.allSettled(
+        visibleCategories.map((category) =>
+          getProductsPage({ category: category.slug, sort: 'featured', limit: HOME_CATEGORY_LIMIT, offset: 0 })
+        )
+      );
+      const fulfilled = results.filter((result) => result.status === 'fulfilled');
+      if (!fulfilled.length) {
+        setSections([]);
+        setError('تعذّر تحميل المنتجات. حاول تحديث الصفحة.');
+        return;
+      }
+      setSections(
+        visibleCategories
+          .map((category, index) => {
+            const result = results[index];
+            const page = result?.status === 'fulfilled' ? result.value : { items: [], hasMore: false };
+            return { ...category, products: page.items, hasMore: page.hasMore };
+          })
+          .filter((section) => section.products.length > 0)
+      );
+    } catch (requestError) {
+      setSections([]);
+      setError(requestError?.message || 'تعذّر تحميل المنتجات. حاول تحديث الصفحة.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => { load(); }, [load]);
 
   const visibleCategories = categories.length ? categories : FALLBACK_CATEGORIES;
-  const productSections = useMemo(() => {
-    const sections = visibleCategories.map((category) => ({
-      ...category,
-      products: products.filter((product) => product.categorySlug === category.slug),
-    })).filter((category) => category.products.length > 0);
-    if (sections.length || !products.length) return sections;
-    return [{ slug: '', nameAr: 'كل المنتجات', tagline: '', products }];
-  }, [products, visibleCategories]);
 
   return (
     <>
@@ -60,7 +83,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {!loading && !error && products.length === 0 && (
+      {!loading && !error && sections.length === 0 && (
         <section className="container py-14 sm:py-20">
           <ProductGrid
             products={[]}
@@ -71,10 +94,10 @@ export default function HomePage() {
         </section>
       )}
 
-      {!loading && !error && productSections.map((category, index) => (
-        <section key={category.slug || 'all-products'} id={category.slug ? `category-${category.slug}` : 'products'} className={`${index % 2 ? 'bg-cream' : 'bg-sand'} border-b border-line/70 py-14 last:border-0 sm:py-20`}>
+      {!loading && !error && sections.map((category, index) => (
+        <section key={category.slug} id={`category-${category.slug}`} className={`${index % 2 ? 'bg-cream' : 'bg-sand'} border-b border-line/70 py-14 last:border-0 sm:py-20`}>
           <div className="container">
-            <ProductRow title={category.nameAr} description={category.tagline || category.descriptionAr} category={category.slug} products={category.products} />
+            <ProductRow title={category.nameAr} description={category.tagline || category.descriptionAr} category={category.slug} products={category.products} showAll={category.hasMore} />
           </div>
         </section>
       ))}
