@@ -1,6 +1,15 @@
-import { Camera, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { FACEBOOK_URL } from '../lib/constants';
 import Logo from './Logo';
+
+function FacebookIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.24 10.44 22v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22C18.34 21.24 22 17.08 22 12.06Z" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   return (
@@ -9,7 +18,7 @@ export default function Footer() {
         <div>
           <Logo light />
           <p className="mt-5 max-w-sm text-sm leading-8 text-sand-300">تفاصيل صغيرة من الطبيعة، تتحول إلى طقوس يومية تحبها. عطور وصابون وعناية مصنوعة بروح هادئة.</p>
-          <a href="https://instagram.com" target="_blank" rel="noreferrer" className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 transition-colors hover:bg-cream hover:text-charcoal" aria-label="إنستغرام"><Camera size={18} /></a>
+          <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className="mt-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 transition-colors hover:bg-cream hover:text-charcoal" aria-label="فيسبوك"><FacebookIcon size={18} /></a>
         </div>
         <div>
           <h2 className="font-sans text-sm font-bold text-cream">تسوّق</h2>

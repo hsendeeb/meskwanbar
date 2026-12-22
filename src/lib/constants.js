@@ -10,6 +10,8 @@ export const DELIVERY_FEE_NOTE = 'رسوم التوصيل تحددها شركة 
 /** Store WhatsApp number in international format (digits only, no plus or leading zero). */
 export const WHATSAPP_NUMBER = '9613059524';
 
+export const FACEBOOK_URL = 'https://www.facebook.com/';
+
 export const SHIPPING_METHODS = [
   {
     id: 'standard',
