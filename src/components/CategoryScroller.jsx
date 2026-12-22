@@ -33,6 +33,12 @@ const CATEGORY_STYLES = {
     muted: 'text-emerald-800',
     line: 'border-emerald-200',
   },
+  'book-separator': {
+    card: 'border-indigo-200 bg-indigo-50 hover:border-indigo-400',
+    text: 'text-indigo-950',
+    muted: 'text-indigo-800',
+    line: 'border-indigo-200',
+  },
 };
 
 const FALLBACK_STYLE = {
@@ -95,6 +101,23 @@ function CategoryArtwork({ slug }) {
         <path d="M135 108c4-14 15-21 29-19-1 15-11 23-29 19Zm0 0c-9-10-20-11-29-5 5 12 16 15 29 5Z" {...common} fill="#059669" />
         <circle cx="48" cy="35" r="5" {...common} fill="#fcd34d" />
         <circle cx="229" cy="30" r="4" {...common} fill="#fcd34d" />
+      </svg>
+    );
+  }
+
+  if (slug === 'book-separator') {
+    return (
+      <svg viewBox="0 0 280 150" className="h-full w-full text-indigo-800" aria-hidden="true">
+        <path d="M38 131c54 7 151 7 205-1" {...common} opacity=".35" />
+        <path d="M160 43h22v91l-11-9-11 9Z" {...common} fill="#c7d2fe" />
+        <path d="M140 67c-21-15-46-20-75-15v69c29-5 54 0 75 14Z" {...common} fill="#e0e7ff" />
+        <path d="M140 67c21-15 46-20 75-15v69c-29-5-54 0-75 14Z" {...common} fill="#eef2ff" />
+        <path d="M140 67v68M75 65c19-3 37 1 53 10M75 78c19-3 37 1 53 10M75 91c19-3 37 1 53 10M152 75c16-9 34-13 53-10M152 88c16-9 34-13 53-10M152 101c16-9 34-13 53-10" {...common} opacity=".55" />
+        <path d="M140 135c-24-13-49-18-78-13v-76c30-5 56 1 78 17 22-16 48-22 78-17v76c-29-5-54 0-78 13Z" {...common} />
+        <path d="M99 42h18v50l-9-7-9 7Z" {...common} fill="#a5b4fc" />
+        <path d="M108 35v7M103.5 38.5h9" {...common} />
+        <path d="m48 91 2.5 6.5L57 100l-6.5 2.5L48 109l-2.5-6.5L39 100l6.5-2.5ZM225 29l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#818cf8" stroke="none" />
+        <circle cx="223" cy="106" r="5" {...common} fill="#fcd34d" />
       </svg>
     );
   }
